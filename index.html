@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>画像評価アプリ（3項目×星5）</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>画像評価（3項目 × 星5段階）</h1>
+    <div id="app">
+      <header class="topbar">
+        <div class="progress">
+          <div class="progressBar">
+              <div class="progressFill" id="progressFill"></div>
+            </div>
+            <div class="progressLabel" id="progressLabel">0%完了</div>
+            <div class="nameLabel" id="raterNameLabel"></div>
+        </div>
+      </header>
+
+        <!-- スタートオーバーレイ（名前入力） -->
+        <div id="startOverlay" class="overlay" aria-hidden="false">
+          <div class="overlayBox">
+            <h2>ようこそ — 評価を始める前にお名前を入力してください</h2>
+            <label class="inputRow">お名前
+              <input id="raterNameInput" type="text" placeholder="例：山田太郎" autocomplete="name">
+            </label>
+            <div class="overlayActions">
+              <button id="startBtn" class="btn-primary">スタート</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 完了オーバーレイ（100%時に表示） -->
+        <div id="completeOverlay" class="overlay" style="display:none" aria-hidden="true">
+          <div class="overlayBox">
+            <h2>完了しました — すべての評価が完了しました</h2>
+            <p id="completeMsg">評価をエクスポートして結果を保存できます。</p>
+            <div class="overlayActions">
+              <button id="exportAll" class="btn-primary">CSVをエクスポート</button>
+              <button id="restartBtn" class="btn-outline" style="margin-left:12px">名前を変更してやり直す</button>
+            </div>
+          </div>
+        </div>
+
+      <div id="viewer">
+        <button class="nav-btn left" id="prev">◀</button>
+        <div id="imageWrap">
+          <img id="photo" src="" alt="画像がここに表示されます">
+        </div>
+        <button class="nav-btn right" id="next">▶</button>
+      </div>
+
+      <section id="ratings">
+        <div class="criterion" data-key="composition">
+          <div class="label">独創性</div>
+          <div class="stars" data-max="5"></div>
+        </div>
+        <div class="criterion" data-key="color">
+          <div class="label">技術</div>
+          <div class="stars" data-max="5"></div>
+        </div>
+        <div class="criterion" data-key="impression">
+          <div class="label">主題</div>
+          <div class="stars" data-max="5"></div>
+        </div>
+        <div id="actions">
+          <button class="btn-primary" id="bigNext">次へ</button>
+        </div>
+      </section>
+
+      <div id="status"></div>
+
+      <div id="controls-bottom" style="text-align:center;margin-top:18px;">
+        <button id="save">保存</button>
+        <button id="export">CSVエクスポート</button>
+      </div>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
